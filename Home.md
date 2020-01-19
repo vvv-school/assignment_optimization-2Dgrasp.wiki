@@ -1,1 +1,1 @@
-Welcome to the assignment_optimization-2Dgrasp wiki!
+### [Solution for Newton First Law](Solution-for-Newton-First-Law)
