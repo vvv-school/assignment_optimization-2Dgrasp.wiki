@@ -1,4 +1,4 @@
-## Overview
+## Introduction
 We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to get stationarity for what concerns translating movements.
 
 ☝️ At this stage, we do NOT consider:
@@ -114,5 +114,17 @@ void Grasp::finalize_solution(...)
 }
 ```
 
+## Example output
+Here's a typical solution to the problem as provided by the implementation above:
+
+![example][3]
+
+Clearly, the object is stationary in terms of translational movements (i.e. `F`=0), but it will rotate because of a nonzero total momentum. This is somehow expected as we did not compensate for it.
+
+We are now equipped with a solid baseline from where to kick off the following activities, in order:
+1. Extend the present solution in order to incorporate also Newton's second law.
+1. Consider friction cones and thus deal with tangential components of the forces, while avoiding slippage. 
+
 [1]: https://vvv-school.github.io/assignment_optimization-2Dgrasp/doxygen/doc/html/classproblem__ns_1_1Problem.html
 [2]: https://vvv-school.github.io/assignment_optimization-2Dgrasp/doxygen/doc/html/structproblem__ns_1_1Force.html
+[3]: https://user-images.githubusercontent.com/3738070/72689182-16208680-3b0f-11ea-83f8-c9d931117066.png
