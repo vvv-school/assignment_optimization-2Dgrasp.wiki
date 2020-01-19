@@ -24,7 +24,7 @@ bool Grasp::get_nlp_info(...)
 }
 ```
 
-Regarding, the variables' bounds, we will let the angular positions `x[0]` and `x[1]` vary indefinitely around the circle, from `-inf` to `+inf`. This is a better approach than limiting the angular positions within the obvious range [0,2π] as it will allow the optimizer to exploit the whole range.
+Regarding, the variables' bounds, we will let the angular positions `x[0]` and `x[1]` vary indefinitely around the circle, from `-inf` to `+inf`. This is a better approach than limiting the angular positions within the obvious range [0,2π] as it will allow the optimizer to exploit the whole domain.
 
 ⚠️ Remember that the optimizer is unaware that a wrapping mechanism is active here so unless we implement some sort of smart and smooth description of it, we will do a better job by just letting it run freely 😉 
 
