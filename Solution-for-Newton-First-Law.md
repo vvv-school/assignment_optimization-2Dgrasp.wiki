@@ -75,7 +75,7 @@ bool Grasp::eval_f(...)
 ```
 👀 Note how we check if we generate a NaN by mistake. This is a good practice as it prevents iterations from going on as soon as a NaN is detected. NaN's are peculiar in that they spread and thrive very quickly making debugging quite tough.
 
-The gradient of the cost function can be computed quite easily by resorting to the API functions `Problem::get_dN()` and `Problem::get_dT()`.
+The gradient of the cost function can be computed quite easily by resorting to the API function `Problem::get_dN()`.
 
 ```c++
 bool Grasp::eval_grad_f(...)
