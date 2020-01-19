@@ -98,7 +98,8 @@ bool Grasp::eval_grad_f(...)
 ```
 
 ## Finalize the solution
-This is a straightforward task. Let the result make more sense by wrapping the angles in [0,2π].
+This is a straightforward task.
+Just let the result make more sense by wrapping the angles in [0,2π].
 ```c++
 void Grasp::finalize_solution(...)
 {
