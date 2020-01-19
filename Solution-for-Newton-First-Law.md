@@ -28,7 +28,7 @@ bool Grasp::get_nlp_info(...)
 
 Regarding, the variables' bounds, we will let the angular positions `x[0]` and `x[1]` vary indefinitely around the circle, from `-inf` to `+inf`. This is a better approach than limiting the angular positions within the obvious range [0,2π] as it will allow the optimizer to exploit the whole domain.
 
-⚠️ Remember that the optimizer is unaware that a wrapping mechanism is active here. Unless we implement some sort of smart and smooth description of the wrapping, we will do a better job by just letting the optimizer run unbounded on the entire span of randians 😉 
+⚠️ Remember that the optimizer is unaware that a wrapping mechanism is active here. Unless we implement some sort of smart and smooth (in the derivative sense) description of the wrapping, we will do a better job by just letting the optimizer run unbounded on the entire span of randians 😉 
 
 In addition, we ought to constrain the forces' magnitudes within a positive range as the forces are required to point inward.
 ```c++
