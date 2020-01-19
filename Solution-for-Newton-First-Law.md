@@ -1,5 +1,5 @@
 ## Overview
-We aim to find the angular positions and the magnitudes of the two forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to get stationarity for what concerns translating movements.
+We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to get stationarity for what concerns translating movements.
 
 ☝️ At this stage, we do NOT consider:
 - the tangential components of `F1` and `F2`, thus dealing only with normal forces.
@@ -8,8 +8,8 @@ We aim to find the angular positions and the magnitudes of the two forces `F1` a
 Thereby, we need 4 independent variables to describe our solution:
 - `x[0]` accounts for the angular position in radians of the force `F1` on the object's perimeter: `dx[0]>0` anticlockwise.
 - `x[1]` accounts for the angular position in radians of the force `F2` on the object's perimeter: `dx[1]>0` anticlockwise.
-- `x[2]` accounts for the magnitude of the force `F1`: `x[2]>0` for `F1` pointing inward.
-- `x[3]` accounts for the magnitude of the force `F1`: `x[3]>0` for `F2` pointing inward.
+- `x[2]` accounts for the magnitude of the normal force `F1`: `x[2]>0` for `F1` pointing inward.
+- `x[3]` accounts for the magnitude of the normal force `F1`: `x[3]>0` for `F2` pointing inward.
 
 Given that, we will try to minimize the square norm of the net force. Hence, we do not have to deal with any particular constraints other than the variables' ranges. 
 
