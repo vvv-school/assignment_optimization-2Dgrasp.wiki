@@ -56,7 +56,7 @@ bool Grasp::get_starting_point(...)
 ```
 
 ## 🍎 Implement Newton's First Law
-`F0` can be readily retrieved from the [Problem API][1] using the function `Problem::get_F()`. Remember that `F0` is a [Force][2] characterized by its angular position `t` on the perimeter along with 2 forces components, normal and tangential to the perimeter in `t`, whose magnitudes are specified by `fn` and `ft`, respectively. The latter fields are only real numbers, thus one needs to get the directions of such forces in our 2D world recruiting the services `Problem::get_N()` and `Problem::get_T()`.
+`F0` can be readily retrieved from the [Problem API][1] using the function `Problem::get_F()`. Remember that `F0` is of type [Force][2], which is characterized by its angular position `t` on the perimeter along with 2 forces components, normal and tangential to the perimeter in `t`, whose magnitudes are specified by `fn` and `ft`, respectively. The latter fields are only real numbers, thus one needs to get the directions of such forces in our 2D world recruiting the services `Problem::get_N()` and `Problem::get_T()`.
 
 We have all the ingredients to compute the square norm of the net force `Ftot` that the algorithm will attempt to minimize in order to satisfy Newton's first law.
 
