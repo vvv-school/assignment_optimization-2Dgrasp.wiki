@@ -1,4 +1,4 @@
-## Introduction
+## 📄 Introduction
 We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to attain stationarity for what concerns translating movements.
 
 ☝️ At this stage, we are NOT taking into account:
@@ -55,7 +55,7 @@ bool Grasp::get_starting_point(...)
 }
 ```
 
-## Implement Newton's First Law
+## 🍎 Implement Newton's First Law
 `F0` can be readily retrieved from the [Problem API][1] using the function `Problem::get_F()`. Remember that `F0` is a [Force][2] characterized by its angular position `t` on the perimeter along with 2 forces components, normal and tangential to the perimeter in `t`, whose magnitudes are specified by `fn` and `ft`, respectively. The latter fields are only real numbers, thus one needs to get the directions of such forces in our 2D world recruiting the services `Problem::get_N()` and `Problem::get_T()`.
 
 We have all the ingredients to compute the square norm of the net force `Ftot` that the algorithm will attempt to minimize in order to satisfy Newton's first law.
@@ -99,7 +99,7 @@ bool Grasp::eval_grad_f(...)
 }
 ```
 
-## Finalize the solution
+## 🔚 Finalize the solution
 This is a straightforward task.
 Just let the result make more sense by wrapping the angles in [0,2π].
 ```c++
@@ -114,14 +114,14 @@ void Grasp::finalize_solution(...)
 }
 ```
 
-## Example output
+## 📈 Example output
 Here's a typical solution to the problem as provided by the implementation above:
 
 ![example][3]
 
 Clearly, the object is stationary in terms of translational movements (i.e. `F`=0), but it will rotate because of a nonzero total momentum. This is somehow expected as we did not compensate for it.
 
-## Closing remarks
+## 🎓 Closing remarks
 We are now equipped with a solid baseline from where to kick off the following activities, in order:
 1. Extend the present solution in order to incorporate also Newton's second law.
 1. Consider friction cones and thus deal with tangential components of the forces, while avoiding slippage. 
