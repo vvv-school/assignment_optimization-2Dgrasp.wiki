@@ -1,5 +1,5 @@
 ## Introduction
-We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to get stationarity for what concerns translating movements.
+We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that when summed up with `F0` guarantee that the net force acting on the object equates to 0, as stated by Newton's first law to attain stationarity for what concerns translating movements.
 
 ☝️ At this stage, we are NOT taking into account:
 - the tangential components of `F1` and `F2`, thus dealing only with normal forces.
