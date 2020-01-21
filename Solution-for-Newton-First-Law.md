@@ -30,15 +30,21 @@ Regarding, the variables' bounds, we will let the angular positions `x[0]` and `
 
 ⚠️ Remember that the optimizer is unaware that a wrapping mechanism is active here. Unless we implement some sort of smart and smooth (in the derivative sense) description of the wrapping, we will do a better job by just letting the optimizer run unbounded on the entire span of radians 😉 
 
-In addition, we ought to constrain the forces' magnitudes within a positive range as the forces are required to point inward.
+In addition, we ought to constrain the forces' magnitudes within a positive range as the forces are required to point inward. Since we would like to apply always `Fi`≠0 we use a tiny nonzero value as the lower bound. On the other hand, we should avoid generating huge forces, thus a value of 2. seems a good candidate for being the upper bound (`F0` will not overcome 1.).
 ```c++
 bool Grasp::get_bounds_info(...)
 {
-    x_l[1]=x_l[0]=-numeric_limits<double>::infinity();
-    x_u[1]=x_u[0]=-x_l[0];
+    x_l[0]=-numeric_limits<double>::infinity();
+    x_u[0]=+numeric_limits<double>::infinity();
     
-    x_l[3]=x_l[2]=.001;
-    x_u[3]=x_u[2]=2.;
+    x_l[1]=-numeric_limits<double>::infinity();
+    x_u[1]=+numeric_limits<double>::infinity();
+
+    x_l[2]=.001;
+    x_u[2]=2.;
+
+    x_l[3]=.001;
+    x_u[3]=2.;
     return true;
 }
 ```
