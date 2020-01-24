@@ -105,7 +105,7 @@ bool Grasp::eval_grad_f(...)
 }
 ```
 
-## 🔚 Finalize the solution
+## 🔚 Finalize the Solution
 This is a straightforward task.
 Just let the result make more sense by wrapping the angles in [0,2π].
 ```c++
@@ -120,14 +120,14 @@ void Grasp::finalize_solution(...)
 }
 ```
 
-## 📈 Example output
+## 📈 Example Output
 Here's a typical solution to the problem as provided by the implementation above:
 
 ![example][3]
 
 Clearly, the object is stationary in terms of translational movements (i.e. `F`=0), but it will rotate because of a nonzero total momentum. This is somehow expected as we did not compensate for it.
 
-## ⏭ Closing remarks
+## ⏭ Moving Forward
 We are now equipped with a solid baseline from where to kick off the following activities:
 1. Extend the present solution in order to incorporate also Newton's second law.
 1. Consider friction cones and thus deal with tangential components of the forces, while avoiding slippage. 
