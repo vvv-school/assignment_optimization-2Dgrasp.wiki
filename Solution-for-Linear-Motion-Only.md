@@ -133,4 +133,4 @@ We are now equipped with a solid baseline from where to kick off the following a
 
 [1]: https://vvv-school.github.io/assignment_optimization-2Dgrasp/doxygen/doc/html/classproblem__ns_1_1Problem.html
 [2]: https://vvv-school.github.io/assignment_optimization-2Dgrasp/doxygen/doc/html/structproblem__ns_1_1Force.html
-[3]: https://github.com/vvv-school/assignment_optimization-2Dgrasp/blob/master/assets/newton-1st-law.png
+[3]: https://github.com/vvv-school/assignment_optimization-2Dgrasp/blob/master/assets/newton-linear-only.png
