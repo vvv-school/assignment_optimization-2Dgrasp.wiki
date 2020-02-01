@@ -1,4 +1,4 @@
-## 🎁 Introduction
+## ℹ Introduction
 We aim to find the angular positions and the magnitudes of the two normal forces `F1` and `F2` that − when summed up with `F0` − will guarantee that the net force acting on the object equates to 0, as stated by Newton's first law. This will allow attaining stationarity for what concerns linear motion.
 
 ☝️ At this stage, we are NOT taking into account:
