@@ -66,7 +66,7 @@ bool Grasp::get_starting_point(...)
 
 We have all the ingredients to compute the square norm of the net force `Ftot` that the algorithm will attempt to minimize in order to satisfy Newton's first law.
 
-We finally recall that the square norm can be obtained relying on the inner product `yarp::math::dot()`.
+We finally recall that the square norm can be obtained relying on the dot product `yarp::math::dot()`.
 
 ```c++
 bool Grasp::eval_f(...)
