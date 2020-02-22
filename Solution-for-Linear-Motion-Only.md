@@ -17,11 +17,11 @@ From this assumption, it stems immediately that:
 ```c++
 bool Grasp::get_nlp_info(...)
 {
-    n=4;
-    m=0;
-    nnz_jac_g=0;
-    nnz_h_lag=0;
-    index_style=TNLP::C_STYLE;
+    n = 4;
+    m = 0;
+    nnz_jac_g = 0;
+    nnz_h_lag = 0;
+    index_style = TNLP::C_STYLE;
     return true;
 }
 ```
@@ -34,17 +34,17 @@ In addition, we ought to constrain the forces' magnitudes within a positive rang
 ```c++
 bool Grasp::get_bounds_info(...)
 {
-    x_l[0]=-numeric_limits<double>::infinity();
-    x_u[0]=+numeric_limits<double>::infinity();
+    x_l[0] = -numeric_limits<double>::infinity();
+    x_u[0] = +numeric_limits<double>::infinity();
     
-    x_l[1]=-numeric_limits<double>::infinity();
-    x_u[1]=+numeric_limits<double>::infinity();
+    x_l[1] = -numeric_limits<double>::infinity();
+    x_u[1] = +numeric_limits<double>::infinity();
 
-    x_l[2]=.001;
-    x_u[2]=2.;
+    x_l[2] = .001;
+    x_u[2] = 2.;
 
-    x_l[3]=.001;
-    x_u[3]=2.;
+    x_l[3] = .001;
+    x_u[3] = 2.;
     return true;
 }
 ```
@@ -52,11 +52,11 @@ bool Grasp::get_bounds_info(...)
 Also, a possible starting point may be the one below:
 ```c++
 bool Grasp::get_starting_point(...)
-{                                        
-    x[0]=0.;
-    x[1]=M_PI/2.;
-    x[2]=.5;
-    x[3]=.5;
+{
+    x[0] = 0.;
+    x[1] = M_PI/2.;
+    x[2] = .5;
+    x[3] = .5;
     return true;
 }
 ```
@@ -71,11 +71,11 @@ We finally recall that the square norm can be obtained relying on the inner prod
 ```c++
 bool Grasp::eval_f(...)
 {
-    auto F=problem.get_F();
+    auto F = problem.get_F();
 
-    auto Ftot=F.fn*problem.get_N(F.t)+F.ft*problem.get_T(F.t)+
-              x[2]*problem.get_N(x[0])+x[3]*problem.get_N(x[1]);
-    obj_value=yarp::math::dot(Ftot,Ftot);
+    auto Ftot = F.fn*problem.get_N(F.t) + F.ft*problem.get_T(F.t) +
+                x[2]*problem.get_N(x[0]) + x[3]*problem.get_N(x[1]);
+    obj_value = yarp::math::dot(Ftot,Ftot);
     
     assert(!isnan(obj_value));
     return true;
@@ -88,17 +88,17 @@ The gradient of the cost function can be computed quite easily by resorting to t
 ```c++
 bool Grasp::eval_grad_f(...)
 {
-    auto F=problem.get_F();
+    auto F = problem.get_F();
 
-    auto Ftot=F.fn*problem.get_N(F.t)+F.ft*problem.get_T(F.t)+
-              x[2]*problem.get_N(x[0])+x[3]*problem.get_N(x[1]);
+    auto Ftot = F.fn*problem.get_N(F.t) + F.ft*problem.get_T(F.t) +
+                x[2]*problem.get_N(x[0]) + x[3]*problem.get_N(x[1]);
 
-    grad_f[0]=2.*yarp::math::dot(Ftot,x[2]*problem.get_dN(x[0]));
-    grad_f[1]=2.*yarp::math::dot(Ftot,x[3]*problem.get_dN(x[1]));
-    grad_f[2]=2.*yarp::math::dot(Ftot,problem.get_N(x[0]));
-    grad_f[3]=2.*yarp::math::dot(Ftot,problem.get_N(x[1]));
+    grad_f[0] = 2.*yarp::math::dot(Ftot, x[2]*problem.get_dN(x[0]));
+    grad_f[1] = 2.*yarp::math::dot(Ftot, x[3]*problem.get_dN(x[1]));
+    grad_f[2] = 2.*yarp::math::dot(Ftot, problem.get_N(x[0]));
+    grad_f[3] = 2.*yarp::math::dot(Ftot, problem.get_N(x[1]));
 
-    for (Ipopt::Index i=0; i<n; i++) {
+    for (Ipopt::Index i = 0; i < n; i++) {
         assert(!isnan(grad_f[i]));
     }
     return true;
@@ -110,12 +110,12 @@ This is a straightforward task. Just let the result make more sense by wrapping 
 ```c++
 void Grasp::finalize_solution(...)
 {
-    result[0].t=problem.wrap_angle(x[0]);
-    result[0].fn=x[2];
-    result[0].ft=0.;
-    result[1].t=problem.wrap_angle(x[1]);
-    result[1].fn=x[3];
-    result[1].ft=0.;
+    result[0].t = problem.wrap_angle(x[0]);
+    result[0].fn = x[2];
+    result[0].ft = 0.;
+    result[1].t = problem.wrap_angle(x[1]);
+    result[1].fn = x[3];
+    result[1].ft = 0.;
 }
 ```
 
