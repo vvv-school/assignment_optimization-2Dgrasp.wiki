@@ -93,10 +93,10 @@ bool Grasp::eval_grad_f(...)
     auto Ftot = F.fn*problem.get_N(F.t) + F.ft*problem.get_T(F.t) +
                 x[2]*problem.get_N(x[0]) + x[3]*problem.get_N(x[1]);
 
-    grad_f[0] = 2.*yarp::math::dot(Ftot, x[2]*problem.get_dN(x[0]));
-    grad_f[1] = 2.*yarp::math::dot(Ftot, x[3]*problem.get_dN(x[1]));
-    grad_f[2] = 2.*yarp::math::dot(Ftot, problem.get_N(x[0]));
-    grad_f[3] = 2.*yarp::math::dot(Ftot, problem.get_N(x[1]));
+    grad_f[0] = 2. * yarp::math::dot(Ftot, x[2]*problem.get_dN(x[0]));
+    grad_f[1] = 2. * yarp::math::dot(Ftot, x[3]*problem.get_dN(x[1]));
+    grad_f[2] = 2. * yarp::math::dot(Ftot, problem.get_N(x[0]));
+    grad_f[3] = 2. * yarp::math::dot(Ftot, problem.get_N(x[1]));
 
     for (Ipopt::Index i = 0; i < n; i++) {
         assert(!isnan(grad_f[i]));
