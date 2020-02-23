@@ -8,8 +8,8 @@ We aim to find the angular positions and the magnitudes of the two normal forces
 Thereby, we need 4 independent variables to describe our solution:
 - `x[0]` is the angular position in radians of the force `F1` on the object's perimeter: `x[0]` increases anticlockwise.
 - `x[1]` is the angular position in radians of the force `F2` on the object's perimeter: `x[1]` increases anticlockwise.
-- `x[2]` is the magnitude of the normal force `F1`: `x[2]>0` for `F1` pointing inward.
-- `x[3]` is the magnitude of the normal force `F1`: `x[3]>0` for `F2` pointing inward.
+- `x[2]` is the factor multiplying the normal force `F1`: `x[2]>0` for `F1` pointing inward.
+- `x[3]` is the factor multiplying the normal force `F2`: `x[3]>0` for `F2` pointing inward.
 
 Given that, we will try to minimize the square norm of the net force. Hence, we do not have to deal with any particular constraints other than the variables' ranges. 
 
