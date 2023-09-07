@@ -66,7 +66,7 @@ bool Grasp::get_starting_point(...)
 
 We have all the ingredients to compute the square norm of the net force `Ftot` that the algorithm will attempt to minimize in order to satisfy Newton's first law.
 
-We finally recall that the square norm can be obtained relying on the dot product `yarp::math::dot()`.
+We finally recall that the square norm can be obtained by relying on the dot product `yarp::math::dot()`.
 
 ```c++
 bool Grasp::eval_f(...)
@@ -128,7 +128,7 @@ Clearly, the object is stationary in terms of linear motion (i.e. `F`=0), but it
 
 ## ⏭ Moving Forward
 We are now equipped with a solid baseline from where to kick off the following activities:
-1. Extend the present solution in order to incorporate Newton's first law also for rotational motion.
+1. Extend the present solution in order to incorporate Newton's first law for rotational motion.
 1. Consider friction cones and thus deal with tangential components of the forces, while avoiding slippage. 
 
 [1]: https://vvv-school.github.io/assignment_optimization-2Dgrasp/doxygen/doc/html/classproblem__ns_1_1Problem.html
